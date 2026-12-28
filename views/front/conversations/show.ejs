@@ -355,7 +355,7 @@
 </div>
 
 <script>
-(function () {
+document.addEventListener('DOMContentLoaded', function () {
   var CONV_ID = <%= conversation.id %>;
   var ME_ID = <%= user.id %>;
   var OTHER_ID = <%= otherUser ? otherUser.id : 0 %>;
@@ -734,7 +734,7 @@
       if (subtitleEl) subtitleEl.textContent = d.online ? <%- JSON.stringify(__('Online')) %> : '';
     }
   });
-})();
+});
 </script>
 
 <%- include('../../partials/front-bottom') %>

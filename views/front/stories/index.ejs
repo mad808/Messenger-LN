@@ -202,7 +202,7 @@
 </div>
 
 <script>
-(function () {
+document.addEventListener('DOMContentLoaded', function () {
   var groups = <%- JSON.stringify(groups) %>;
   var CSRF = window.__CSRF_TOKEN__;
   var IMG_MS = 6000;
@@ -381,7 +381,7 @@
     preview.appendChild(el); preview.classList.remove('d-none');
     submit.disabled = false;
   });
-})();
+});
 </script>
 
 <%- include('../../partials/front-bottom') %>

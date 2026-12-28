@@ -1,6 +1,8 @@
 import bcrypt from 'bcryptjs';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { isAppDevMode, normalizePhone } from './security.js';
 import type {
   BlockedUser,
   Contact,
@@ -188,16 +190,22 @@ class InMemoryStore {
     };
     this.plans.push(freePlan, plusPlan, proPlan);
 
-    // 2. Users (Admin +99362240774 / 241124@wedding with Pro plan)
-    const adminPasswordHash = bcrypt.hashSync('241124@wedding', 10);
-    const defaultPasswordHash = bcrypt.hashSync('password', 10);
+    // 2. Users. Demo passwords exist only outside production; the admin password is never in the code.
+    const production = !isAppDevMode();
+    const adminPhone = normalizePhone(process.env.ADMIN_PHONE || '+99361000000');
+    const adminPassword = process.env.ADMIN_PASSWORD || crypto.randomBytes(9).toString('base64url');
+    if (!process.env.ADMIN_PASSWORD) {
+      console.log(`Admin login for this run: ${adminPhone} / ${adminPassword} (set ADMIN_PASSWORD to choose your own)`);
+    }
+    const adminPasswordHash = bcrypt.hashSync(adminPassword, 10);
+    const defaultPasswordHash = bcrypt.hashSync(production ? crypto.randomBytes(24).toString('hex') : 'password', 10);
 
     const admin: User = {
       id: this.nextId('users'),
       name: 'System Admin',
       username: 'mad808',
-      phone: '+99362240774',
-      email: 'eziz5505@gmail.com',
+      phone: adminPhone,
+      email: null,
       passwordHash: adminPasswordHash,
       hasCustomPassword: true,
       avatar: null,
@@ -324,7 +332,7 @@ class InMemoryStore {
       },
       { key: 'site_logo', value: null, enName: null, ruName: null, tkName: null, type: 'image' },
       { key: 'site_favicon', value: null, enName: null, ruName: null, tkName: null, type: 'image' },
-      { key: 'contact_phone', value: '+99362240774', enName: null, ruName: null, tkName: null, type: 'text' },
+      { key: 'contact_phone', value: adminPhone, enName: null, ruName: null, tkName: null, type: 'text' },
       {
         key: 'contact_address',
         value: 'Ashgabat, Turkmenistan',

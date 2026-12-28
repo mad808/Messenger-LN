@@ -42,7 +42,7 @@ class SettingSeeder extends Seeder
             ],
             [
                 'key' => 'contact_phone',
-                'value' => '+99362240774',
+                'value' => '+99361000000',
                 'en_name' => null,
                 'ru_name' => null,
                 'tk_name' => null,

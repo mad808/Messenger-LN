@@ -12,8 +12,8 @@ class UserSeeder extends Seeder
     {
         User::create([
             'name' => 'System Admin',
-            'phone' => '+99362240774',
-            'password' => Hash::make('password'),
+            'phone' => '+99361000000',
+            'password' => Hash::make(env('ADMIN_PASSWORD') ?: \Illuminate\Support\Str::random(24)),
             'role' => 'admin',
             'plan' => 'pro',
         ]);
