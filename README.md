@@ -1,58 +1,90 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+<div align="center">
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+# 💬 Family Messenger
 
-## About Laravel
+**A private real-time messenger with groups, stories, gifts and phone-number login, in Turkmen, Russian and English.**
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Express](https://img.shields.io/badge/Express-5-000000?style=flat-square&logo=express&logoColor=white)
+![WebSocket](https://img.shields.io/badge/WebSocket-ws-010101?style=flat-square)
+![Laravel](https://img.shields.io/badge/Laravel-13-FF2D20?style=flat-square&logo=laravel&logoColor=white)
+![PWA](https://img.shields.io/badge/PWA-installable-5A0FC8?style=flat-square&logo=pwa&logoColor=white)
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+<img src="docs/chat.png" alt="A group chat with a reply and reactions" width="90%">
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+</div>
 
-## Learning Laravel
+## Features
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+**Chat**
+- Private and group conversations
+- Replies, emoji reactions, photo, video and file attachments
+- Typing indicator, read receipts and online status over WebSocket
+- Contacts with nicknames, and blocking
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+**Stories, gifts and plans**
+- Photo and video stories with view tracking and replies
+- Star balance and gifts sent inside a chat
+- Free, Plus and Pro plans with different file, story and privacy limits
+- Crypto payment requests that an admin approves or rejects
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+**Login and security**
+- Password or one-time SMS code, for Turkmenistan phone numbers
+- Captcha, rate limiting, CSRF tokens and bcrypt password hashes
+- Privacy settings for last seen, online status, read receipts and more
 
-## Agentic Development
+**Admin panel**
+- Users, roles and blocking
+- Conversations, stories, payments, plans and FAQs
+- Broadcast notifications, SMS gateway queue and site settings
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+<div align="center"><img src="docs/plans.png" alt="Subscription plans page" width="75%"></div>
+
+## Two versions in one repository
+
+| | TypeScript | Laravel |
+|---|---|---|
+| **Purpose** | Fast demo with live WebSocket chat | Version with a database |
+| **Entry point** | `server.ts` | `artisan` |
+| **Code** | `src/`, `views/` (EJS) | `app/`, `routes/`, `resources/views/` (Blade) |
+| **Data** | In memory, resets on every restart | Migrations and seeders in `database/` |
+
+## Run the TypeScript version
+
+You need Node.js 22 or newer.
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone https://github.com/mad808/Messenger-LN.git
+cd Messenger-LN
+npm install
+npm run dev
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Open `http://localhost:3000` and register with a Turkmenistan number. In development mode the login code is shown on screen, so no SMS gateway is needed.
 
-## Contributing
+| Variable | Default | Meaning |
+|---|---|---|
+| `PORT` | `3000` | Port the server listens on |
+| `SESSION_SECRET` | random on each start | Set a long random value to keep sessions valid |
+| `APP_ENV` | `local` | Use `production` to stop showing login codes |
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Set up the Laravel version
 
-## Code of Conduct
+You need PHP 8.5, Composer and a database.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+composer install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate
+php artisan serve
+```
 
-## Security Vulnerabilities
+Set `DB_CONNECTION` in `.env` to your database first. The example value, `memory`, is only for the TypeScript version.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+> [!WARNING]
+> The seed data contains demo accounts. Change their passwords before putting either version online.
 
-## License
+## Author
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Made by **Abdyleziz Sopyyev** · [github.com/mad808](https://github.com/mad808) · [Portfolio](https://mad808.github.io)
