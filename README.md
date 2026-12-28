@@ -7,7 +7,6 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
 ![Express](https://img.shields.io/badge/Express-5-000000?style=flat-square&logo=express&logoColor=white)
 ![WebSocket](https://img.shields.io/badge/WebSocket-ws-010101?style=flat-square)
-![Laravel](https://img.shields.io/badge/Laravel-13-FF2D20?style=flat-square&logo=laravel&logoColor=white)
 ![PWA](https://img.shields.io/badge/PWA-installable-5A0FC8?style=flat-square&logo=pwa&logoColor=white)
 
 <img src="docs/chat.png" alt="A group chat with a reply and reactions" width="90%">
@@ -40,23 +39,15 @@
 
 <div align="center"><img src="docs/plans.png" alt="Subscription plans page" width="75%"></div>
 
-## Two versions in one repository
+## Run it
 
-| | TypeScript | Laravel |
-|---|---|---|
-| **Purpose** | Fast demo with live WebSocket chat | Version with a database |
-| **Entry point** | `server.ts` | `artisan` |
-| **Code** | `src/`, `views/` (EJS) | `app/`, `routes/`, `resources/views/` (Blade) |
-| **Data** | In memory, resets on every restart | Migrations and seeders in `database/` |
-
-## Run the TypeScript version
-
-You need Node.js 22 or newer.
+You need Node.js 22.9 or newer.
 
 ```bash
 git clone https://github.com/mad808/Messenger-LN.git
 cd Messenger-LN
 npm install
+cp .env.example .env
 npm run dev
 ```
 
@@ -65,25 +56,27 @@ Open `http://localhost:3000` and register with a Turkmenistan number. In develop
 | Variable | Default | Meaning |
 |---|---|---|
 | `PORT` | `3000` | Port the server listens on |
-| `SESSION_SECRET` | random on each start | Set a long random value to keep sessions valid |
-| `APP_ENV` | `local` | Use `production` to stop showing login codes |
+| `APP_ENV` | `local` | `production` hides login codes and disables demo passwords |
+| `SESSION_SECRET` | random on each start | Long random text that keeps people logged in after a restart |
+| `ADMIN_PHONE` | `+99361000000` | Phone number of the admin account |
+| `ADMIN_PASSWORD` | random, printed at start | Password of the admin account |
 
-## Set up the Laravel version
+> [!NOTE]
+> This is a demo: chats and accounts are kept in memory and reset on every restart. SMS codes wait in the admin panel's gateway queue and are not sent by this app itself.
 
-You need PHP 8.5, Composer and a database.
+## Structure
 
-```bash
-composer install
-cp .env.example .env
-php artisan key:generate
-php artisan migrate
-php artisan serve
-```
+| Path | Contents |
+|---|---|
+| `server.ts` | Express app, sessions and the WebSocket server |
+| `src/realtime.ts` | Presence and live delivery to every open device |
+| `src/security.ts` | CSRF, captcha, rate limits and phone checks |
+| `src/store.ts` | In-memory data and demo content |
+| `src/routes/` | Login, chat and admin routes |
+| `views/` | EJS pages |
+| `lang/` | Turkmen, Russian and English texts |
 
-Set `DB_CONNECTION` in `.env` to your database first. The example value, `memory`, is only for the TypeScript version.
-
-> [!WARNING]
-> The seed data contains demo accounts. Change their passwords before putting either version online.
+An earlier Laravel version with database migrations is kept in the [`laravel`](https://github.com/mad808/Messenger-LN/tree/laravel) branch.
 
 ## Author
 
